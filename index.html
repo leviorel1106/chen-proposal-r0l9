@@ -257,6 +257,20 @@ h2{font-size:clamp(36px,5.4vw,66px);line-height:1.04;font-weight:800}
 .pc li.x svg{color:var(--muted)}
 .pc li.x{color:var(--muted)}
 .pc .per{font:600 13px/1.4 var(--mono);color:var(--muted);letter-spacing:.04em}
+.two{margin-top:20px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;padding:26px 30px;border-radius:26px;position:relative;background:linear-gradient(100deg,#15122a,#0f1517);box-shadow:var(--shadow),0 0 90px -40px rgba(43,215,214,.5)}
+.two::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(97deg,#a16cff,#2bd7d6);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.two-l{display:grid;gap:8px;justify-items:start}
+.two .badge{padding:7px 14px;border-radius:999px;background:var(--paper);color:var(--on-paper);font-weight:800;font-size:14px}
+.two .amt{display:flex;align-items:baseline;gap:8px}
+.two .amt b{font:900 clamp(46px,5vw,64px)/.95 var(--f);letter-spacing:-.03em;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.two .amt span{font-size:24px;font-weight:800}
+.two-l small{font-size:15px;color:var(--muted)}
+.two-m{display:grid;gap:12px;min-width:0}
+.two-m p{margin:0;color:var(--ink2);font-size:16.5px}
+.two-m b{color:#fff}
+.two-f{display:flex;flex-wrap:wrap;gap:8px}
+.two-f span{padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 0 0 1px var(--line2) inset}
+.two-f span:first-child{color:var(--ok);box-shadow:0 0 0 1px rgba(47,209,138,.45) inset}
 .single{margin-top:20px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:22px 26px;border-radius:22px;box-shadow:0 0 0 1px var(--line2) inset;background:rgba(255,255,255,.02)}
 .single .p{font:900 34px/1 var(--f)}
 .single .p span{font-size:18px}
@@ -385,6 +399,7 @@ footer span{color:var(--muted);font-size:14px}
   .rh-row{grid-template-columns:1fr auto;gap:4px 14px}
   .rh-row .w{grid-column:1/-1}
   .single{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr;gap:18px;padding:24px 22px}
   .result{grid-template-columns:1fr}
   .close{grid-template-columns:1fr;justify-items:start}
   .terms li{grid-template-columns:1fr;gap:4px}
@@ -616,8 +631,8 @@ footer span{color:var(--muted);font-size:14px}
     <section class="sec" style="padding-top:0" id="price" aria-labelledby="pr-h">
       <div class="sec-head">
         <span class="eyebrow">מחיר</span>
-        <h2 id="pr-h">כל חודש.<br><span class="grad">מחיר אחד, הכול כלול.</span></h2>
-        <p class="lead">המחיר הוא לכל בלוק של ארבעה שבועות, והוא נשאר אותו מחיר בכל חודש במסלול.</p>
+        <h2 id="pr-h">חודש אחרי חודש.<br><span class="grad">או חודשיים מראש, בפחות.</span></h2>
+        <p class="lead">משלמים חודש אחרי חודש, באותו מחיר בכל חודש, או משלמים מראש על חודשיים ומקבלים מחיר נמוך יותר.</p>
       </div>
       <div class="price-grid">
         <article class="pc main">
@@ -644,6 +659,18 @@ footer span{color:var(--muted);font-size:14px}
           <p class="per num">בחבילה כל מפגש עולה 450 ₪ · מפגש בודד 500 ₪</p>
         </article>
       </div>
+      <div class="two">
+        <div class="two-l">
+          <span class="badge">חודשיים מראש</span>
+          <div class="amt num"><b>7,600</b><span>₪</span></div>
+          <small class="num">תשלום אחד · 16 מפגשים + ליווי</small>
+        </div>
+        <div class="two-m">
+          <p><b>שני החודשים הראשונים ברצף, עם הליווי המלא.</b> הבסיס, ואחריו הקמפיין הממומן, האוטומציה מתגובה להודעה ובוט הלידים, בלי לעצור באמצע.</p>
+          <div class="two-f num"><span>חוסכת 800 ₪</span><span>475 ₪ למפגש, כולל ליווי</span></div>
+        </div>
+        <a class="btn btn-p" href="https://wa.me/972544606224?text=%D7%94%D7%99%D7%99%20%D7%90%D7%95%D7%A8%D7%90%D7%9C%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%94%D7%A6%D7%A2%D7%94.%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%90%D7%AA%20%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%20%D7%94%D7%97%D7%95%D7%93%D7%A9%D7%99%D7%99%D7%9D%20%D7%9E%D7%A8%D7%90%D7%A9" target="_blank" rel="noopener">חודשיים מראש</a>
+      </div>
       <div class="single">
         <span class="p num">500<span> ₪</span></span>
         <p><b>רוצה להכיר קודם את צורת העבודה?</b> אפשר להתחיל במפגש אחד. אם תחליטי להמשיך, הוא נספר כמפגש הראשון בחבילה, והיתרה היא 3,700 ₪ עם ליווי או 3,100 ₪ למפגשים בלבד.</p>
@@ -663,8 +690,9 @@ footer span{color:var(--muted);font-size:14px}
         <h2 id="tm-h">התנאים</h2>
       </div>
       <ul class="terms">
-        <li><b>תשלום</b><span>מראש, בתחילת כל חודש במסלול.</span></li>
-        <li><b>המשך</b><span>בסוף כל חודש מחליטים יחד אם ממשיכים, על מה ובאיזה קצב. אין התחייבות לטווח ארוך.</span></li>
+        <li><b>תשלום</b><span>במסלול החודשי: מראש, בתחילת כל חודש. בחודשיים מראש: תשלום אחד, לפני המפגש הראשון.</span></li>
+        <li><b>המשך</b><span>במסלול החודשי אין התחייבות: בסוף כל חודש מחליטים יחד אם ממשיכים, על מה ובאיזה קצב.</span></li>
+        <li><b>חודשיים מראש</b><span>התשלום הוא על כל 16 המפגשים, ולא מוחזר אחרי שהתחלנו. המפגשים מנוצלים תוך 10 שבועות, ואפשר להקפיא פעם אחת עד שבועיים.</span></li>
         <li><b>שינוי מועד</b><span>אפשר להזיז מפגש בהודעה של 24 שעות מראש. בביטול מאוחר יותר, המפגש נספר כחלק מהחבילה.</span></li>
         <li><b>העבודה המעשית</b><span>את בונה, ואני מדריך אותך בכל שלב. אם תרצי שאקים או אפיק משהו עבורך, נתמחר את זה בנפרד.</span></li>
         <li><b>כלים ופרסום</b><span>מנויים לכלים, קרדיטים ליצירה ותקציב פרסום משולמים על ידך.</span></li>
