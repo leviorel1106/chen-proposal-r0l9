@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="ההצעה לחן · אוראל לוי">
+<meta property="og:description" content="מסלול לימוד אישי: קלוד קוד ויצירת תוכן ב־AI">
+<meta property="og:image" content="https://leviorel1106.github.io/chen-proposal-r0l9/c/stage.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="c/logo.png">
+<title>ההצעה לחן</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: Orel Levi brand (orellevi.co.il): dark cinematic, Rubik, violet→teal gradient, cream pills.
+   One campaign story drives the page: reel → landing page → form → automatic reply. Single dark theme on purpose (his brand). */
+:root{
+  color-scheme:dark;
+  --bg:#0c0d10; --bg2:#101114; --surface:#141619; --surface2:#1b1d21; --surface3:#24272c;
+  --ink:#f5f5f5; --ink2:#d3d6da; --muted:#b7bbc0; --line:#26282c; --line2:#3b3d40;
+  --paper:#f2eee6; --on-paper:#111418;
+  --v1:#7a16e0; --v2:#a16cff; --cy:#2bd7d6; --ok:#2fd18a; --amber:#fbbf24; --wa:#25d366;
+  --grad:linear-gradient(97deg,#7a16e0,#008786);
+  --grad-text:linear-gradient(97deg,#a16cff,#2bd7d6);
+  --f:"Rubik","Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --wrap:1180px;
+  --shadow:0 30px 70px -30px rgba(0,0,0,.85);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:18px;line-height:1.65;direction:rtl;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:90}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;font-family:var(--f);text-wrap:balance;letter-spacing:-.015em}
+.num{font-variant-numeric:tabular-nums}
+.grad{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.sec{padding-block:clamp(80px,10vw,140px);position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--mono);letter-spacing:.14em;color:var(--cy)}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+h2{font-size:clamp(36px,5.4vw,66px);line-height:1.04;font-weight:800}
+.lead{font-size:clamp(18px,1.7vw,21px);color:var(--ink2);max-width:60ch}
+.sec-head{display:grid;gap:16px;margin-bottom:clamp(36px,5vw,60px);max-width:800px}
+
+/* atmosphere */
+.atmo{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.atmo::before{content:"";position:absolute;width:90vmax;height:90vmax;top:-48vmax;left:-30vmax;background:radial-gradient(closest-side,rgba(122,22,224,.24),transparent 70%)}
+.atmo::after{content:"";position:absolute;width:70vmax;height:70vmax;bottom:-42vmax;right:-25vmax;background:radial-gradient(closest-side,rgba(0,135,134,.17),transparent 70%)}
+.gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 55% at 50% 15%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 15%,#000 30%,transparent 80%)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font:700 17px/1 var(--f);text-decoration:none;border:0;cursor:pointer;transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s,background .2s;white-space:nowrap}
+.btn:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.btn-p{background:var(--paper);color:var(--on-paper);box-shadow:0 18px 50px -18px rgba(242,238,230,.35)}
+.btn-p:hover{transform:translateY(-2px);background:#fff;box-shadow:0 22px 60px -14px rgba(161,108,255,.6)}
+.btn-g{background:rgba(255,255,255,.04);color:var(--ink);box-shadow:0 0 0 1px var(--line2) inset}
+.btn-g:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:80;background:rgba(12,13,16,.72);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:50%;border:2px solid var(--v2);object-fit:cover}
+.brand b{display:block;font-weight:700;font-size:16px;line-height:1.1}
+.brand small{display:block;font-size:12.5px;color:var(--muted)}
+.bar .for{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.bar .for .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(36px,5vw,72px);align-items:center;padding-block:clamp(56px,8vw,110px) clamp(60px,8vw,100px);position:relative}
+.hero>*{min-width:0}
+.outline{position:absolute;inset:auto 0 -2vw 0;font:900 clamp(90px,17vw,250px)/.8 var(--f);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);text-align:center;pointer-events:none;user-select:none;direction:ltr;white-space:nowrap;overflow:hidden;z-index:-1}
+.hero h1{font-size:clamp(40px,5.7vw,76px);line-height:1;font-weight:900;margin-top:22px}
+.hero h1 .grad{display:block;padding-bottom:.08em}
+.hero .lead{margin-top:24px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.fact{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px var(--line2) inset;font-size:15px;font-weight:600;color:var(--ink2)}
+.fact b{font-weight:800;color:#fff}
+.hero .ctas{margin-top:32px}
+
+/* hero stage: browser + phone + whatsapp toast */
+.stage{position:relative;aspect-ratio:1/1.02;max-width:600px;width:100%;margin-inline:auto}
+.win{position:absolute;inset:0 0 auto 12%;background:#0f1013;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line2) inset,var(--shadow),0 0 90px -30px rgba(122,22,224,.55)}
+.win-top{display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;background:linear-gradient(180deg,#1b1c21,#141519);border-bottom:1px solid var(--line);direction:ltr}
+.win-top i{width:10px;height:10px;border-radius:50%;display:block}
+.win-top i:nth-child(1){background:#ff5f57}.win-top i:nth-child(2){background:#febc2e}.win-top i:nth-child(3){background:#28c840}
+.win-top span{flex:1;margin-inline:10px;height:20px;border-radius:6px;background:#0c0d10;box-shadow:0 0 0 1px var(--line) inset;font:500 11px/20px var(--mono);color:var(--muted);text-align:center;overflow:hidden;white-space:nowrap}
+.lp{position:relative}
+.lp-hero{position:relative;aspect-ratio:16/8.4;overflow:hidden}
+.lp-hero img{width:100%;height:100%;object-fit:cover}
+.lp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,16,19,.96),rgba(15,16,19,.15) 60%)}
+.lp-hero .t{position:absolute;inset:auto 18px 14px 18px;z-index:1}
+.lp-hero .t small{display:block;font:600 10.5px/1 var(--mono);letter-spacing:.12em;color:#e9c98f}
+.lp-hero .t b{display:block;font-size:clamp(18px,2.2vw,26px);line-height:1.1;font-weight:800;margin-top:6px}
+.lp-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 18px 18px}
+.lp-body .meta{display:grid;gap:6px;font-size:12px;color:var(--ink2);align-content:start}
+.lp-body .meta div{display:flex;gap:7px;align-items:center}
+.lp-body .meta i{width:6px;height:6px;border-radius:50%;background:#e9c98f;flex:none}
+.form{display:grid;gap:7px}
+.form .f{height:26px;border-radius:7px;background:#17181c;box-shadow:0 0 0 1px var(--line2) inset;font-size:11px;color:var(--muted);display:flex;align-items:center;padding-inline:9px}
+.form .f.on{box-shadow:0 0 0 1.5px var(--cy) inset;color:#fff}
+.form .go{height:30px;border-radius:999px;background:#e9c98f;color:#1a1408;font-weight:800;font-size:12px;display:grid;place-items:center}
+.phone{position:absolute;inset:auto auto 0 0;width:35%;aspect-ratio:9/19;border-radius:30px;background:#000;padding:7px;box-shadow:0 0 0 1px #2d2f35,0 40px 80px -20px #000,0 0 70px -25px rgba(43,215,214,.5);transform:rotate(-5deg)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden}
+.phone .scr img{width:100%;height:100%;object-fit:cover}
+.phone .scr::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 45%,rgba(0,0,0,.25))}
+.phone .cap{position:absolute;inset:auto 10px 20% 10px;z-index:1;text-align:center;font-weight:800;font-size:clamp(11px,1.25vw,14px);line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.phone .cap span{background:#fff;color:#111;padding:1px 6px;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.phone .rl{position:absolute;inset:auto auto 9% 8px;z-index:1;display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;direction:ltr}
+.phone .rl i{width:18px;height:18px;border-radius:50%;background:var(--grad);display:block}
+.phone .side{position:absolute;inset:auto 7px 14% auto;z-index:1;display:grid;gap:10px}
+.phone .side i{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.85);display:block;opacity:.9}
+.toast{position:absolute;inset:auto 0 3% auto;width:min(62%,330px);background:#111b16;border-radius:16px;padding:12px 14px;box-shadow:0 0 0 1px rgba(37,211,102,.35) inset,0 26px 60px -20px #000;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start}
+.toast .ic{grid-row:span 2;width:32px;height:32px;border-radius:10px;background:var(--wa);display:grid;place-items:center}
+.toast .ic svg{width:19px;height:19px}
+.toast b{font-size:13px}
+.toast b small{font-weight:500;color:var(--muted);font-size:11px;margin-inline-start:6px}
+.toast p{font-size:13px;color:var(--ink2);line-height:1.45}
+.lead-in{position:absolute;inset:9% 3% auto auto;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(20,22,25,.9);box-shadow:0 0 0 1px rgba(47,209,138,.45) inset,0 14px 40px -14px #000;font-size:13px;font-weight:700}
+.lead-in i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.demo-note{position:absolute;inset:auto 0 -30px 0;text-align:center;font:500 12px/1 var(--mono);color:var(--muted);letter-spacing:.06em}
+
+/* marquee */
+.mq{border-block:1px solid var(--line);background:linear-gradient(90deg,rgba(122,22,224,.12),rgba(0,135,134,.1));overflow:hidden}
+.mq-track{display:flex;gap:0;width:max-content;padding-block:18px}
+.mq-track span{display:inline-flex;align-items:center;gap:22px;padding-inline:22px 0;font-weight:700;font-size:clamp(17px,1.8vw,22px);white-space:nowrap;color:var(--ink2)}
+.mq-track span::after{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--grad);margin-inline-start:0}
+@media (prefers-reduced-motion:no-preference){.mq-track{animation:mq 38s linear infinite}@keyframes mq{to{transform:translateX(50%)}}}
+
+/* loop (how two sessions connect) */
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.loop::before{content:"";position:absolute;top:58px;inset-inline:12% 12%;height:2px;background:linear-gradient(270deg,var(--v2),var(--cy));opacity:.55}
+.node{position:relative;display:grid;gap:14px;justify-items:center;text-align:center;min-width:0}
+.node .o{width:116px;height:116px;border-radius:30px;background:linear-gradient(180deg,var(--surface2),var(--bg2));box-shadow:0 0 0 1px var(--line2) inset,var(--shadow);display:grid;place-items:center;overflow:hidden;position:relative}
+.node .o img{width:100%;height:100%;object-fit:cover}
+.node .o svg{width:46px;height:46px}
+.node .o .n{position:absolute;top:8px;inset-inline-start:8px;width:24px;height:24px;border-radius:50%;background:var(--paper);color:var(--on-paper);font:800 13px/24px var(--f);text-align:center}
+.node h3{font-size:20px;font-weight:800}
+.node p{font-size:15.5px;color:var(--muted);max-width:24ch}
+.node .who{font:600 12px/1 var(--mono);letter-spacing:.08em;padding:5px 10px;border-radius:999px}
+.node .who.a{color:var(--v2);box-shadow:0 0 0 1px rgba(161,108,255,.45) inset}
+.node .who.b{color:var(--cy);box-shadow:0 0 0 1px rgba(43,215,214,.45) inset}
+.example{margin-top:clamp(40px,5vw,60px);display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:22px 26px;border-radius:22px;background:linear-gradient(180deg,var(--surface),var(--bg2));box-shadow:0 0 0 1px var(--line) inset}
+.example .q{width:46px;height:46px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font:900 26px/1 var(--f)}
+.example p{color:var(--ink2);font-size:17px}
+.example b{color:#fff}
+
+/* two tracks */
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.track{border-radius:28px;background:linear-gradient(180deg,var(--surface),var(--bg2));box-shadow:0 0 0 1px var(--line) inset,var(--shadow);padding:clamp(22px,3vw,34px);display:grid;gap:18px;align-content:start;min-width:0;position:relative;overflow:hidden}
+.track::before{content:"";position:absolute;inset:0 0 auto 0;height:3px}
+.track.a::before{background:linear-gradient(270deg,var(--v1),var(--v2))}
+.track.b::before{background:linear-gradient(270deg,#008786,var(--cy))}
+.track .tag{font:600 12.5px/1 var(--mono);letter-spacing:.1em}
+.track.a .tag{color:var(--v2)}.track.b .tag{color:var(--cy)}
+.track h3{font-size:clamp(26px,2.8vw,34px);font-weight:800;line-height:1.12}
+.track p{color:var(--ink2)}
+.mini{border-radius:16px;background:#0d0e11;box-shadow:0 0 0 1px var(--line2) inset;overflow:hidden}
+/* chat mini */
+.chat{padding:14px;display:grid;gap:10px;font-size:14px}
+.chat .me{justify-self:start;max-width:85%;background:#22242a;border-radius:14px 14px 14px 4px;padding:9px 13px;color:#fff}
+.chat .cl{justify-self:end;max-width:92%;display:grid;gap:8px}
+.chat .cl .who{font:600 11px/1 var(--mono);color:#e7a77a;direction:ltr;text-align:left}
+.chat .step{display:flex;gap:8px;align-items:center;font:500 12.5px/1.3 var(--mono);color:var(--ink2);direction:ltr;text-align:left}
+.chat .step i{width:16px;height:16px;border-radius:50%;background:rgba(47,209,138,.18);box-shadow:0 0 0 1px rgba(47,209,138,.6) inset;display:grid;place-items:center;flex:none}
+.chat .step i::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.chat .url{display:inline-flex;align-items:center;gap:8px;justify-self:start;padding:7px 12px;border-radius:10px;background:rgba(43,215,214,.1);box-shadow:0 0 0 1px rgba(43,215,214,.4) inset;font:600 12.5px/1 var(--mono);color:var(--cy);direction:ltr}
+/* edit timeline mini */
+.tl{padding:14px;display:grid;gap:10px}
+.tl .view{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.tl .view img{width:96px;aspect-ratio:9/14;object-fit:cover;border-radius:10px}
+.tl .view div{display:grid;gap:6px;font-size:13px;color:var(--ink2)}
+.tl .view b{font-size:15px;color:#fff}
+.lanes{display:grid;gap:6px;direction:ltr}
+.lane{display:grid;grid-template-columns:54px 1fr;gap:8px;align-items:center}
+.lane span{font:600 10.5px/1 var(--mono);color:var(--muted)}
+.lane .bars{display:flex;gap:3px;height:22px}
+.lane .bars i{display:block;border-radius:5px;height:100%}
+.lane.v i{background:linear-gradient(180deg,#6d3cc4,#4f2a91)}
+.lane.vo i{background:linear-gradient(180deg,#0f8f8e,#0b6665)}
+.lane.mu i{background:linear-gradient(180deg,#3b3d40,#2a2c30)}
+.lane.tx i{background:linear-gradient(180deg,#c9a45f,#8f7240)}
+.playhead{position:relative;height:0}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:16px;color:var(--ink2)}
+.list li::before{content:"";width:18px;height:18px;margin-top:4px;border-radius:6px;background:rgba(161,108,255,.16);box-shadow:0 0 0 1px rgba(161,108,255,.5) inset}
+.track.b .list li::before{background:rgba(43,215,214,.14);box-shadow:0 0 0 1px rgba(43,215,214,.5) inset}
+
+/* 4-week plan */
+.plan{border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px var(--line) inset;background:var(--bg2)}
+.plan-row{display:grid;grid-template-columns:150px 1fr 1fr;border-top:1px solid var(--line)}
+.plan-row:first-child{border-top:0}
+.plan-row>div{padding:20px 22px;min-width:0}
+.plan-row .wk{display:grid;align-content:center;gap:2px;background:rgba(255,255,255,.02);border-inline-end:1px solid var(--line)}
+.plan-row .wk b{font:900 34px/1 var(--f)}
+.plan-row .wk span{font-size:13px;color:var(--muted)}
+.plan-row .s{display:grid;gap:6px;align-content:start}
+.plan-row .s small{font:600 11.5px/1 var(--mono);letter-spacing:.1em}
+.plan-row .s.a small{color:var(--v2)}.plan-row .s.b small{color:var(--cy)}
+.plan-row .s.b{border-inline-start:1px solid var(--line)}
+.plan-row .s p{font-size:16.5px;color:var(--ink)}
+.plan-head{background:rgba(255,255,255,.03)}
+.plan-head>div{padding-block:14px;font:600 13px/1.2 var(--mono);letter-spacing:.08em;color:var(--muted)}
+.result{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:20px;padding:24px 28px;border-radius:24px;position:relative;background:linear-gradient(180deg,#15121f,#0f1014)}
+.result::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.result .k{font:700 13px/1.3 var(--mono);letter-spacing:.1em;color:var(--cy)}
+.result ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.result li{padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px var(--line2) inset;font-weight:700;font-size:16px}
+
+/* between sessions */
+.between{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.between>*{min-width:0}
+.wa{max-width:420px;width:100%;margin-inline:auto;border-radius:26px;overflow:hidden;background:#0b141a;box-shadow:0 0 0 1px #233138,var(--shadow)}
+.wa-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1f2c33}
+.wa-top img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.wa-top b{font-size:15px;display:block;line-height:1.2}
+.wa-top small{font-size:12px;color:#8696a0}
+.wa-body{padding:16px 12px 18px;display:grid;gap:8px;background:#0b141a radial-gradient(circle at 20% 20%,rgba(255,255,255,.025) 0 1px,transparent 2px) 0 0/22px 22px}
+.msg{max-width:82%;padding:10px 13px 7px;border-radius:10px;font-size:14.5px;line-height:1.45;position:relative}
+.msg time{display:block;text-align:left;font-size:10.5px;color:#8696a0;margin-top:2px;direction:ltr}
+.msg.in{justify-self:start;background:#005c4b}
+.msg.out{justify-self:end;background:#202c33}
+.msg.media{padding:4px}
+.msg.media img{border-radius:8px;width:180px;aspect-ratio:9/12;object-fit:cover}
+.msg.media p{padding:6px 7px 0}
+.feats{display:grid;gap:14px;margin-top:28px}
+.feat{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.feat .ic{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px var(--line2) inset;display:grid;place-items:center}
+.feat .ic svg{width:22px;height:22px}
+.feat b{display:block;font-size:18px}
+.feat span{color:var(--muted);font-size:16px}
+.feat .only{display:inline-block;margin-inline-start:8px;font:600 11px/1 var(--mono);color:var(--v2);padding:4px 8px;border-radius:999px;box-shadow:0 0 0 1px rgba(161,108,255,.45) inset;vertical-align:middle}
+
+/* price */
+.price-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:stretch}
+.pc{border-radius:30px;padding:clamp(26px,3.4vw,40px);display:grid;gap:18px;align-content:start;position:relative;min-width:0;background:linear-gradient(180deg,var(--surface),var(--bg2));box-shadow:0 0 0 1px var(--line) inset,var(--shadow)}
+.pc.main{background:linear-gradient(180deg,#191426,#101015);box-shadow:var(--shadow),0 0 120px -40px rgba(122,22,224,.6)}
+.pc.main::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.pc .badge{justify-self:start;padding:7px 14px;border-radius:999px;background:var(--paper);color:var(--on-paper);font-weight:800;font-size:14px}
+.pc h3{font-size:clamp(24px,2.6vw,32px);font-weight:800}
+.pc .amt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pc .amt b{font:900 clamp(56px,7vw,92px)/.95 var(--f);letter-spacing:-.03em}
+.pc .amt span{font-size:26px;font-weight:800}
+.pc .amt small{font-size:16px;color:var(--muted);flex-basis:100%}
+.pc.alt .amt b{font-size:clamp(48px,5vw,68px)}
+.pc .sub{color:var(--ink2)}
+.pc ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pc li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:16.5px;color:var(--ink2)}
+.pc li svg{width:20px;height:20px;margin-top:4px;color:var(--ok)}
+.pc li.x svg{color:var(--muted)}
+.pc li.x{color:var(--muted)}
+.pc .per{font:600 13px/1.4 var(--mono);color:var(--muted);letter-spacing:.04em}
+.single{margin-top:20px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:22px 26px;border-radius:22px;box-shadow:0 0 0 1px var(--line2) inset;background:rgba(255,255,255,.02)}
+.single .p{font:900 34px/1 var(--f)}
+.single .p span{font-size:18px}
+.single p{color:var(--ink2);font-size:16.5px}
+.single b{color:#fff}
+
+/* next */
+.next{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.nx{border-radius:22px;background:linear-gradient(180deg,var(--surface),var(--bg2));box-shadow:0 0 0 1px var(--line) inset;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.nx .vis{height:132px;border-radius:14px;background:#0d0e11;box-shadow:0 0 0 1px var(--line2) inset;padding:12px;display:grid;align-content:center;gap:7px;overflow:hidden}
+.nx b{font-size:19px}
+.nx p{font-size:15px;color:var(--muted)}
+.ad{display:grid;grid-template-columns:60px 1fr;gap:10px;align-items:center}
+.ad img{width:60px;height:60px;border-radius:10px;object-fit:cover}
+.ad .k{display:grid;gap:5px}
+.ad .k i{display:block;height:7px;border-radius:4px;background:#2a2c31}
+.ad .k i:first-child{width:80%;background:#3a3d44}
+.met{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;direction:ltr}
+.met div{border-radius:8px;background:#16171b;padding:5px 6px;font:700 12px/1.2 var(--mono);text-align:center}
+.met small{display:block;font-weight:500;font-size:9.5px;color:var(--muted)}
+.cm{display:flex;gap:8px;align-items:center;font-size:12.5px}
+.cm i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);flex:none}
+.cm b{font-size:12.5px}
+.arrow{justify-self:center;color:var(--cy);font-size:15px;line-height:1}
+.dm{justify-self:end;background:var(--grad);border-radius:12px 12px 4px 12px;padding:6px 10px;font-size:12px;font-weight:600}
+.bot{display:grid;gap:6px;font-size:12px}
+.bot .q{justify-self:start;background:#202c33;border-radius:10px;padding:5px 9px}
+.bot .opts{display:flex;gap:5px;flex-wrap:wrap}
+.bot .opts span{padding:3px 8px;border-radius:999px;box-shadow:0 0 0 1px rgba(37,211,102,.55) inset;color:#7ee2a8;font-size:11px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;direction:ltr;width:100%;max-width:170px;justify-self:center}
+.cal i{display:block;aspect-ratio:1;border-radius:5px;background:#17181c}
+.cal i.r{background:rgba(161,108,255,.55)}.cal i.p{background:rgba(43,215,214,.5)}.cal i.s{background:rgba(251,191,36,.45)}
+.next-note{margin-top:22px;color:var(--ink2);font-size:17px}
+
+
+/* roadmap */
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:22px;font-size:14.5px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend span::before{content:"";width:10px;height:10px;border-radius:3px}
+.legend .cc::before{background:var(--v2);box-shadow:0 0 10px var(--v2)}
+.legend .ai::before{background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr) .82fr;gap:14px;position:relative}
+.road::before{content:"";position:absolute;top:40px;inset-inline:20px;height:2px;background:linear-gradient(270deg,var(--v2),var(--cy) 70%,transparent);opacity:.5}
+.rm{position:relative;border-radius:24px;background:linear-gradient(180deg,var(--surface),var(--bg2));box-shadow:0 0 0 1px var(--line) inset,var(--shadow);padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.rm.now{background:linear-gradient(180deg,#191426,#101015)}
+.rm.now::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.rm .here{position:absolute;top:-12px;inset-inline-start:18px;padding:5px 12px;border-radius:999px;background:var(--paper);color:var(--on-paper);font-weight:800;font-size:12.5px}
+.mh{display:flex;align-items:baseline;gap:10px}
+.mh b{font:900 44px/1 var(--f);background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mh span{font:700 13px/1 var(--mono);letter-spacing:.08em;color:var(--muted)}
+.rm h3{font-size:20px;font-weight:800;line-height:1.2}
+.rm ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rm li{display:grid;grid-template-columns:10px 1fr;gap:9px;font-size:15px;color:var(--ink2);line-height:1.45}
+.rm li::before{content:"";width:8px;height:8px;border-radius:3px;margin-top:7px}
+.rm li.cc::before{background:var(--v2)}
+.rm li.ai::before{background:var(--cy)}
+.rm .vis{height:120px;border-radius:14px;background:#0d0e11;box-shadow:0 0 0 1px var(--line2) inset;padding:12px;display:grid;align-content:center;gap:7px;overflow:hidden}
+.rm .rv{grid-template-columns:62px 1fr;align-items:center;gap:10px}
+.rm .rv img{width:62px;height:96px;border-radius:9px;object-fit:cover}
+.rm .rv .form .f{height:22px;font-size:10px}
+.rm .rv .form .go{height:24px;font-size:10.5px}
+.rm .rv2{padding:0;position:relative}
+.rm .rv2 img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.rm .rv2 .chips{position:absolute;inset:auto 8px 8px 8px;display:flex;flex-wrap:wrap;gap:5px}
+.rm .rv2 .chips span{padding:3px 8px;border-radius:999px;background:rgba(12,13,16,.8);box-shadow:0 0 0 1px rgba(43,215,214,.55) inset;font-size:11px;font-weight:700;color:#bff4f3}
+.rm.more{background:rgba(255,255,255,.02);box-shadow:none;border:1.5px dashed var(--line2);align-content:center}
+.rm.more .mh b{font-size:34px}
+.rm.more p{font-size:15px;color:var(--muted)}
+.flex-note{margin-top:22px;color:var(--ink2);font-size:17px;max-width:80ch}
+.flex-note b{color:#fff}
+.rhythm{margin-top:16px;border-radius:22px;box-shadow:0 0 0 1px var(--line2) inset;overflow:hidden}
+.rh-h{padding:16px 24px;background:rgba(255,255,255,.03);display:flex;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
+.rh-h b{font-size:17px}
+.rh-h span{color:var(--muted);font-size:15px}
+.rh-row{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:14px 24px;border-top:1px solid var(--line);font-size:16.5px}
+.rh-row .k{color:var(--ink2)}
+.rh-row span:nth-child(2){font-weight:800}
+.rh-row .w{color:var(--cy);font-weight:700}
+
+/* terms */
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;list-style:none;margin:0;padding:0}
+.terms li{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;gap:16px;min-width:0}
+.terms b{font-weight:700}
+.terms span{color:var(--ink2);font-size:16.5px}
+.code{font:600 .9em var(--mono);background:rgba(161,108,255,.14);box-shadow:0 0 0 1px rgba(161,108,255,.4) inset;padding:1px 7px;border-radius:6px;direction:ltr;unicode-bidi:isolate;white-space:nowrap;color:#fff}
+.terms a{color:var(--cy);font-weight:600}
+
+/* close */
+.close{position:relative;border-radius:36px;overflow:hidden;padding:clamp(40px,6vw,80px) clamp(22px,5vw,70px);display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center;background:radial-gradient(120% 140% at 100% 0%,rgba(122,22,224,.38),transparent 55%),radial-gradient(120% 140% at 0% 100%,rgba(0,135,134,.32),transparent 55%),#111216;box-shadow:0 0 0 1px var(--line2) inset}
+.close>*{min-width:0}
+.close img{width:clamp(110px,14vw,170px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid var(--v2);box-shadow:0 0 60px -10px rgba(161,108,255,.7)}
+.close h2{font-size:clamp(32px,4.6vw,56px)}
+.close p{margin-top:14px;color:var(--ink2);font-size:19px}
+.close .ctas{margin-top:26px;align-items:center}
+.close .tel{font:600 15px/1 var(--mono);color:var(--muted);direction:ltr;user-select:all}
+
+footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:28px}
+footer img{height:34px;width:auto}
+footer span{color:var(--muted);font-size:14px}
+
+/* responsive */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .stage{max-width:540px}
+  .loop{grid-template-columns:1fr 1fr;row-gap:34px}
+  .loop::before{display:none}
+  .tracks,.between,.price-grid{grid-template-columns:1fr}
+  .next{grid-template-columns:1fr 1fr}
+  .road{grid-template-columns:1fr 1fr}
+  .road::before{display:none}
+  .rm.more{grid-column:1/-1}
+  .terms{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .bar .for{display:none}
+  .plan-row{grid-template-columns:1fr}
+  .plan-row .wk{border-inline-end:0;border-bottom:1px solid var(--line);grid-auto-flow:column;justify-content:start;align-items:baseline;gap:10px;padding-block:12px}
+  .plan-row .wk b{font-size:24px}
+  .plan-row .s.b{border-inline-start:0;border-top:1px dashed var(--line)}
+  .plan-head{display:none}
+  .plan-row>div{padding:14px 16px}
+  .next{grid-template-columns:1fr}
+  .road{grid-template-columns:1fr;row-gap:22px}
+  .rh-row{grid-template-columns:1fr auto;gap:4px 14px}
+  .rh-row .w{grid-column:1/-1}
+  .single{grid-template-columns:1fr}
+  .result{grid-template-columns:1fr}
+  .close{grid-template-columns:1fr;justify-items:start}
+  .terms li{grid-template-columns:1fr;gap:4px}
+  .lp-body{grid-template-columns:1fr}
+  .lp-body .meta{display:none}
+  .phone{width:38%}
+  .toast{width:70%}
+  .stage{aspect-ratio:1/1.12}
+}
+@media (prefers-reduced-motion:no-preference){
+  .phone{animation:float 7s ease-in-out infinite}
+  .toast{animation:pop .9s cubic-bezier(.2,.8,.2,1) .6s both}
+  @keyframes float{50%{transform:rotate(-5deg) translateY(-8px)}}
+  @keyframes pop{from{transform:translateY(16px) scale(.96)}to{transform:none}}
+}
+</style>
+
+<div class="atmo" aria-hidden="true"><div class="gridbg"></div></div>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="https://orellevi.co.il" target="_blank" rel="noopener"><img src="c/orel.jpg" alt="אוראל לוי"><span><b>אוראל לוי</b><small>יצירת תוכן והפקות AI</small></span></a>
+    <span class="for"><i class="dot"></i>הצעה אישית לחן סמואלוב</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="h1">
+      <div class="outline" aria-hidden="true">CAMPAIGN</div>
+      <div>
+        <span class="eyebrow">הצעה אישית · דצמבר 2026</span>
+        <h1 id="h1">קמפיין אחד שלך.<span class="grad">דף, ריל, וליד שמגיע לבד.</span></h1>
+        <p class="lead">חן, נתחיל ממשהו שאת רוצה לקדם, בעסק שלך או אצל אחד הלקוחות שאת מלווה. בחודש הראשון ניפגש פעמיים בשבוע. במפגש אחד תבני דף נחיתה ותחברי אליו טופס והודעת המשך. במפגש השני תיצרי ריל ב־AI לאותו קמפיין, מהרעיון ועד העריכה. משם נמשיך במסלול שלך, חודש אחרי חודש, עד שכל זה הופך לשירות שאת מוכרת.</p>
+        <div class="facts num">
+          <span class="fact"><b>8</b> מפגשים בחודש</span>
+          <span class="fact"><b>75</b> דקות כל מפגש</span>
+          <span class="fact">מסלול של כמה חודשים</span>
+          <span class="fact">בזום, רק את ואני</span>
+        </div>
+        <div class="ctas">
+          <a class="btn btn-p" href="#price">למחיר ולמסלולים</a>
+          <a class="btn btn-g" href="#how">איך זה עובד</a>
+        </div>
+      </div>
+
+      <div class="stage" role="img" aria-label="הדמיה של קמפיין לערב הופעה: דף הרשמה, ריל בטלפון והודעת וואטסאפ אוטומטית">
+        <div class="win">
+          <div class="win-top"><i></i><i></i><i></i><span>live-night.co.il</span></div>
+          <div class="lp">
+            <div class="lp-hero"><img src="c/stage.jpg" alt=""><div class="t"><small>LIVE · שישי 21:00</small><b>ערב כינור חי, יין ושולחן לארבעה</b></div></div>
+            <div class="lp-body">
+              <div class="form"><div class="f">שם מלא</div><div class="f on">דנה · 4 אורחים</div><div class="go">שמרו לי שולחן</div></div>
+              <div class="meta"><div><i></i>מופע חי לאורך כל הערב</div><div><i></i>תפריט שף כשר</div><div><i></i>מקומות מוגבלים</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="phone"><div class="scr"><img src="c/reel.jpg" alt=""><div class="cap"><span>שישי הזה.</span><br><span>כינור חי ושולחן שמחכה לכם</span></div><div class="rl"><i></i>your.business</div></div></div>
+        <div class="lead-in"><i></i>ליד חדש נכנס · 21:04</div>
+        <div class="toast">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 0 1-5.8-5.1 6.6 6.6 0 0 1-1.4-3.5c0-1.7.9-2.5 1.2-2.8.3-.3.7-.4.9-.4h.7c.2 0 .5 0 .8.6l1 2.4c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.5-.3.8-.2l2.2 1.1c.3.2.6.3.6.4.1.2.1.9-.2 1.5Z"/></svg></span>
+          <b>הודעה אוטומטית<small>עכשיו</small></b>
+          <p>היי דנה, השולחן שלכם לארבעה שמור לשישי ב־21:00. נתראה!</p>
+        </div>
+        <div class="demo-note">דוגמה להמחשה</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="mq" aria-hidden="true">
+    <div class="mq-track">
+      <span>Claude Code</span><span>דף נחיתה</span><span>טופס והודעת המשך</span><span>קאברים להיילייטס</span><span>ריל ב־AI</span><span>קריינות ומוזיקה</span><span>עריכה</span><span>זרניו</span><span>בוט לידים</span><span>קמפיין ממומן</span>
+      <span>Claude Code</span><span>דף נחיתה</span><span>טופס והודעת המשך</span><span>קאברים להיילייטס</span><span>ריל ב־AI</span><span>קריינות ומוזיקה</span><span>עריכה</span><span>זרניו</span><span>בוט לידים</span><span>קמפיין ממומן</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="sec" id="how" aria-labelledby="how-h">
+      <div class="sec-head">
+        <span class="eyebrow">איך זה עובד</span>
+        <h2 id="how-h">שני מפגשים בשבוע.<br><span class="grad">קמפיין אחד שעובד מקצה לקצה.</span></h2>
+        <p class="lead">כל מה שתבני בחודש הזה שייך לאותו קמפיין. ככה את לא לומדת כלים בנפרד. את רואה איך הם עובדים יחד, ויוצאת עם משהו שאפשר לפרסם.</p>
+      </div>
+      <div class="loop">
+        <div class="node"><div class="o"><img src="c/reel.jpg" alt=""><span class="n">1</span></div><span class="who b">מפגש תוכן</span><h3>ריל</h3><p>נותן לאנשים סיבה להגיע</p></div>
+        <div class="node"><div class="o"><svg viewBox="0 0 48 48" fill="none" stroke="#a16cff" stroke-width="2.4" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="5"/><path d="M6 17h36M12 24h14M12 30h9"/><rect x="29" y="23" width="8" height="10" rx="2" fill="#a16cff" stroke="none" opacity=".5"/></svg><span class="n">2</span></div><span class="who a">מפגש Claude Code</span><h3>דף נחיתה</h3><p>מרכז את כל הפרטים במקום אחד</p></div>
+        <div class="node"><div class="o"><svg viewBox="0 0 48 48" fill="none" stroke="#a16cff" stroke-width="2.4" aria-hidden="true"><rect x="9" y="8" width="30" height="8" rx="3"/><rect x="9" y="20" width="30" height="8" rx="3"/><rect x="9" y="32" width="30" height="8" rx="4" fill="#a16cff" stroke="none" opacity=".55"/></svg><span class="n">3</span></div><span class="who a">מפגש Claude Code</span><h3>טופס</h3><p>אוסף את מי שמעוניין</p></div>
+        <div class="node"><div class="o"><svg viewBox="0 0 48 48" fill="none" stroke="#2bd7d6" stroke-width="2.4" aria-hidden="true"><path d="M8 12a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H20l-8 7v-7a4 4 0 0 1-4-4Z"/><path d="m17 20 5 5 9-9"/></svg><span class="n">4</span></div><span class="who a">מפגש Claude Code</span><h3>הודעה אוטומטית</h3><p>עונה מיד, גם כשאת לא ליד הטלפון</p></div>
+      </div>
+      <div class="example">
+        <span class="q" aria-hidden="true">?</span>
+        <p><b>נבחר פרויקט מתוך העבודה שלך.</b> זה יכול להיות ערב הופעה במסעדה, פתיחת הרשמה לאירוע, או קידום שירות של אחד העסקים שאת מלווה. אם תבחרי ערב הופעה, הריל ייתן לאנשים סיבה להגיע, הדף ירכז את הפרטים, ומי שתשאיר פרטים תקבל אוטומטית את המידע שהגדרת.</p>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top:0" aria-labelledby="tr-h">
+      <div class="sec-head">
+        <span class="eyebrow">מה תעשי בפועל</span>
+        <h2 id="tr-h">את בונה.<br><span class="grad">אני לצידך בכל שלב.</span></h2>
+      </div>
+      <div class="tracks">
+        <article class="track a">
+          <span class="tag">מפגש א׳ בכל שבוע · CLAUDE CODE</span>
+          <h3>דף שאפשר לשלוח אליו לקוחות</h3>
+          <p>נעבוד עם Claude Code על המבנה, המלל והעיצוב. תעלי את הדף לאוויר, תחברי טופס ותגדירי הודעה שנשלחת למי שהשאיר פרטים. בסוף נמלא את הטופס בעצמנו ונבדוק שהפנייה נקלטת ושההודעה מגיעה.</p>
+          <div class="mini"><div class="chat">
+            <div class="me">תבנה לי דף הרשמה לערב הופעה בשישי, עם טופס לשמירת שולחן</div>
+            <div class="cl">
+              <span class="who">Claude Code</span>
+              <span class="step"><i></i>index.html · hero, details, form</span>
+              <span class="step"><i></i>form → auto-reply message</span>
+              <span class="step"><i></i>deployed</span>
+            </div>
+            <span class="url">live-night.co.il ↗</span>
+          </div></div>
+          <ul class="list">
+            <li>דף נחיתה באוויר, עם כתובת משלו</li>
+            <li>עיצוב ומלל, וקאברים להיילייטס באותה שפה אם צריך</li>
+            <li>טופס שמחובר להודעת המשך אוטומטית</li>
+          </ul>
+        </article>
+        <article class="track b">
+          <span class="tag">מפגש ב׳ בכל שבוע · תוכן ב־AI</span>
+          <h3>ריל שאפשר לפרסם</h3>
+          <p>נבחר מה רואים בשניות הראשונות, נכתוב תסריט קצר וניצור את התמונות והווידאו שצריך. נמשיך לעריכה, לסאונד ולייצוא גרסה מוכנה לפרסום.</p>
+          <div class="mini"><div class="tl">
+            <div class="view"><img src="c/dish.jpg" alt=""><div><b>ריל · 18 שניות</b><span>הוק, 3 שוטים, קריינות ומוזיקה</span><span class="num" style="font-family:var(--mono);color:var(--cy);direction:ltr;text-align:right">00:00 → 00:18</span></div></div>
+            <div class="lanes">
+              <div class="lane v"><span>VIDEO</span><div class="bars"><i style="width:18%"></i><i style="width:30%"></i><i style="width:24%"></i><i style="width:28%"></i></div></div>
+              <div class="lane tx"><span>TEXT</span><div class="bars"><i style="width:22%"></i><i style="width:8%;opacity:0"></i><i style="width:34%"></i><i style="width:20%;opacity:0"></i><i style="width:16%"></i></div></div>
+              <div class="lane vo"><span>VOICE</span><div class="bars"><i style="width:8%;opacity:0"></i><i style="width:62%"></i><i style="width:30%;opacity:0"></i></div></div>
+              <div class="lane mu"><span>MUSIC</span><div class="bars"><i style="width:100%"></i></div></div>
+            </div>
+          </div></div>
+          <ul class="list">
+            <li>הוק ותסריט קצר</li>
+            <li>תמונות ווידאו ב־AI שנראים כמו צילום</li>
+            <li>קריינות, מוזיקה, עריכה וייצוא לפרסום</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top:0" id="plan" aria-labelledby="plan-h">
+      <div class="sec-head">
+        <span class="eyebrow">החודש הראשון, שבוע אחרי שבוע</span>
+        <h2 id="plan-h">ארבעה שבועות.<br><span class="grad">שמונה מפגשים.</span></h2>
+      </div>
+      <div class="plan" role="table" aria-label="תוכנית ארבעת השבועות">
+        <div class="plan-row plan-head" role="row"><div role="columnheader">שבוע</div><div role="columnheader">מפגש Claude Code</div><div role="columnheader">מפגש תוכן ב־AI</div></div>
+        <div class="plan-row" role="row"><div class="wk" role="cell"><b class="num">01</b><span>מתחילים</span></div><div class="s a" role="cell"><small>CLAUDE CODE</small><p>התקנה וסביבת עבודה, ובוחרים יחד את הקמפיין</p></div><div class="s b" role="cell"><small>תוכן ב־AI</small><p>הרעיון: מה רואים בשניות הראשונות, ותסריט קצר</p></div></div>
+        <div class="plan-row" role="row"><div class="wk" role="cell"><b class="num">02</b><span>בונים</span></div><div class="s a" role="cell"><small>CLAUDE CODE</small><p>מבנה, מלל ועיצוב לדף</p></div><div class="s b" role="cell"><small>תוכן ב־AI</small><p>תמונות ווידאו ב־AI לריל</p></div></div>
+        <div class="plan-row" role="row"><div class="wk" role="cell"><b class="num">03</b><span>מחברים</span></div><div class="s a" role="cell"><small>CLAUDE CODE</small><p>הדף עולה לאוויר ומתחבר לטופס</p></div><div class="s b" role="cell"><small>תוכן ב־AI</small><p>קריינות, מוזיקה ועריכה</p></div></div>
+        <div class="plan-row" role="row"><div class="wk" role="cell"><b class="num">04</b><span>יוצאים לאוויר</span></div><div class="s a" role="cell"><small>CLAUDE CODE</small><p>הודעת המשך אוטומטית, ובדיקה: ממלאים את הטופס ורואים שהכול מגיע</p></div><div class="s b" role="cell"><small>תוכן ב־AI</small><p>גרסה סופית, ייצוא ופרסום</p></div></div>
+      </div>
+      <div class="result">
+        <span class="k">בסוף החודש<br>יש לך</span>
+        <ul><li>דף נחיתה באוויר</li><li>טופס והודעת המשך אוטומטית</li><li>ריל מוכן לפרסום</li><li>8 הקלטות לחזור אליהן</li></ul>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top:0" id="road" aria-labelledby="rd-h">
+      <div class="sec-head">
+        <span class="eyebrow">לאן הולכים</span>
+        <h2 id="rd-h">לא חודש אחד.<br><span class="grad">מסלול שגדל איתך.</span></h2>
+        <p class="lead">החודש הראשון הוא הבסיס. כל חודש אחריו מוסיף לך יכולת חדשה שאפשר להציע ללקוחות. בסוף כל חודש עוצרים, בודקים מה עובד, ובוחרים יחד את הבא. אין התחייבות מעבר לחודש שמתחילים.</p>
+      </div>
+      <div class="legend"><span class="cc">מפגש Claude Code</span><span class="ai">מפגש תוכן ב־AI</span></div>
+      <ol class="road">
+        <li class="rm now">
+          <span class="here">מתחילים כאן</span>
+          <div class="mh"><b class="num">01</b><span>הבסיס</span></div>
+          <div class="vis rv"><img src="c/reel.jpg" alt=""><div class="form"><div class="f">שם מלא</div><div class="f on">דנה · 4 אורחים</div><div class="go">שמרו לי שולחן</div></div></div>
+          <h3>קמפיין ראשון מקצה לקצה</h3>
+          <ul><li class="cc">דף נחיתה, טופס והודעה אוטומטית</li><li class="ai">ריל ראשון, מרעיון ועד פרסום</li></ul>
+        </li>
+        <li class="rm">
+          <div class="mh"><b class="num">02</b><span>לידים</span></div>
+          <div class="vis"><div class="cm"><i></i><b>dana.k</b> שולחן</div><span class="arrow">↓</span><div class="dm">היי! הנה הקישור לשמירת שולחן ✨</div></div>
+          <h3>מהצפיות אל הלידים</h3>
+          <ul><li class="cc">קמפיין ממומן במטא, ואיך קוראים את התוצאות</li><li class="cc">תגובה שהופכת להודעה פרטית, דרך זרניו</li><li class="cc">בוט שמחמם כל ליד עד שהוא מוכן לשיחה</li><li class="ai">הוקים, ועוד רילים לאותו קמפיין</li></ul>
+        </li>
+        <li class="rm">
+          <div class="mh"><b class="num">03</b><span>וידאו לעומק</span></div>
+          <div class="vis rv2"><img src="c/dish.jpg" alt=""><div class="chips"><span>דמות קבועה</span><span>דיבור בעברית</span><span>תנועת מצלמה</span></div></div>
+          <h3>סרטונים ברמה של הפקה</h3>
+          <ul><li class="ai">דמות קבועה שחוזרת בכל הסרטונים</li><li class="ai">בימוי: שוטים, תנועות מצלמה ומעברים</li><li class="ai">דמות שמדברת עברית, וקריינות בקול שלך</li><li class="ai">סרטוני מוצר ומנות שנראים כמו צילום</li></ul>
+        </li>
+        <li class="rm">
+          <div class="mh"><b class="num">04</b><span>שיטה</span></div>
+          <div class="vis"><div class="cal" aria-hidden="true"><i class="r"></i><i></i><i class="p"></i><i></i><i class="r"></i><i class="s"></i><i></i><i></i><i class="r"></i><i></i><i class="p"></i><i></i><i class="r"></i><i></i><i class="p"></i><i></i><i class="r"></i><i></i><i class="s"></i><i class="r"></i><i></i><i></i><i class="r"></i><i class="p"></i><i></i><i class="r"></i><i></i><i class="s"></i></div></div>
+          <h3>תוכן שוטף ללקוחות</h3>
+          <ul><li class="ai">רילים מטרנדים, בגרסה לכל לקוח</li><li class="ai">עריכה מתקדמת, וגרסה לכל פלטפורמה</li><li class="cc">לוח תוכן לחודש ותהליך הפקה קבוע</li><li class="cc">תבנית דף ובוט שמשכפלים ללקוח חדש</li></ul>
+        </li>
+        <li class="rm more">
+          <div class="mh"><b>←</b><span>והלאה</span></div>
+          <h3>ממשיכים כמה שתרצי</h3>
+          <p>העמקה בכל נושא, עבודה על פרויקטים של הלקוחות שלך, וליווי שוטף כשאת כבר עובדת לבד.</p>
+        </li>
+      </ol>
+      <p class="flex-note"><b>הסדר גמיש.</b> אפשר להקדים את חודש הווידאו, להקדיש חודש שלם רק לו, או לחזור לנושא שצריך עוד זמן. מה שלא נספיק בחודש אחד, ממשיך לחודש הבא.</p>
+    </section>
+
+    <section class="sec" style="padding-top:0" aria-labelledby="bt-h">
+      <div class="between">
+        <div>
+          <span class="eyebrow">בין המפגשים</span>
+          <h2 id="bt-h" style="margin-top:16px">גם כשאנחנו לא בזום,<br><span class="grad">את לא לבד.</span></h2>
+          <div class="feats">
+            <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#a16cff" stroke-width="2" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><div><b>סיכום ומשימה אחת</b><span>בסוף כל מפגש תקבלי סיכום קצר של מה שעשינו, ומשימה אחת להמשך.</span></div></div>
+            <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2bd7d6" stroke-width="2" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span><div><b>משוב על תוצר אחד בשבוע<span class="only">במסלול עם ליווי</span></b><span>שולחת לי דף נחיתה, ואני כותב מה לשנות לפני הפרסום. שולחת ריל, ואני נותן הערות על הפתיחה, הקצב והעריכה.</span></div></div>
+            <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>שאלות קצרות בוואטסאפ<span class="only">במסלול עם ליווי</span></b><span>נתקעת באמצע התרגול? שולחת שאלה, ואני עונה בימי עבודה, עד סוף יום העבודה הבא.</span></div></div>
+            <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="#fbbf24"/></svg></span><div><b>הקלטה של כל מפגש</b><span>כדי לחזור על חיבור טופס או על שלב בעריכה, בקצב שלך.</span></div></div>
+          </div>
+        </div>
+        <div class="wa" role="img" aria-label="דוגמה לשיחת משוב בוואטסאפ">
+          <div class="wa-top"><img src="c/orel.jpg" alt=""><div><b>אוראל לוי</b><small>מחובר/ת</small></div></div>
+          <div class="wa-body">
+            <div class="msg out media"><img src="c/reel.jpg" alt=""><p>זה הריל לשישי. מה דעתך?</p><time>18:42</time></div>
+            <div class="msg in">הפתיחה חזקה. תקצרי את השנייה הראשונה, ותעלי את הכתובית שלא תסתיר את הכינור.<time>19:10</time></div>
+            <div class="msg in">ובסוף תוסיפי ״שמרו שולחן בקישור בביו״. חוץ מזה, מוכן לפרסום 👌<time>19:11</time></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="sec" style="padding-top:0" id="price" aria-labelledby="pr-h">
+      <div class="sec-head">
+        <span class="eyebrow">מחיר</span>
+        <h2 id="pr-h">כל חודש.<br><span class="grad">מחיר אחד, הכול כלול.</span></h2>
+        <p class="lead">המחיר הוא לכל בלוק של ארבעה שבועות, והוא נשאר אותו מחיר בכל חודש במסלול.</p>
+      </div>
+      <div class="price-grid">
+        <article class="pc main">
+          <span class="badge">ההמלצה שלי</span>
+          <h3>מפגשים וליווי אישי</h3>
+          <div class="amt num"><b>4,200</b><span>₪</span><small>לחודש · 8 מפגשים</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>8 מפגשים אישיים בזום, 75 דקות כל אחד</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>משוב שבועי על תוצר אחד לבחירתך</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>שאלות קצרות בוואטסאפ בין המפגשים</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>סיכום, משימה והקלטה אחרי כל מפגש</li>
+          </ul>
+          <div class="ctas"><a class="btn btn-p" href="https://wa.me/972544606224?text=%D7%94%D7%99%D7%99%20%D7%90%D7%95%D7%A8%D7%90%D7%9C%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%94%D7%A6%D7%A2%D7%94.%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%AA%D7%97%D7%99%D7%9C%20%D7%91%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%20%D7%A2%D7%9D%20%D7%94%D7%9C%D7%99%D7%95%D7%95%D7%99" target="_blank" rel="noopener">אני רוצה להתחיל</a></div>
+        </article>
+        <article class="pc alt">
+          <h3>מפגשים בלבד</h3>
+          <div class="amt num"><b>3,600</b><span>₪</span><small>לחודש · 8 מפגשים</small></div>
+          <p class="sub">אותם 8 מפגשים. את התרגול, השאלות והמשוב מרכזים לזמן המפגש עצמו.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>8 מפגשים אישיים בזום, 75 דקות</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>סיכום, משימה והקלטה אחרי כל מפגש</li>
+            <li class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 12h12"/></svg>בלי משוב וליווי בין המפגשים</li>
+          </ul>
+          <p class="per num">בחבילה כל מפגש עולה 450 ₪ · מפגש בודד 500 ₪</p>
+        </article>
+      </div>
+      <div class="single">
+        <span class="p num">500<span> ₪</span></span>
+        <p><b>רוצה להכיר קודם את צורת העבודה?</b> אפשר להתחיל במפגש אחד. אם תחליטי להמשיך, הוא נספר כמפגש הראשון בחבילה, והיתרה היא 3,700 ₪ עם ליווי או 3,100 ₪ למפגשים בלבד.</p>
+        <a class="btn btn-g" href="https://wa.me/972544606224?text=%D7%94%D7%99%D7%99%20%D7%90%D7%95%D7%A8%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%97%D7%99%D7%9C%20%D7%91%D7%9E%D7%A4%D7%92%D7%A9%20%D7%90%D7%97%D7%93" target="_blank" rel="noopener">מפגש ראשון</a>
+      </div>
+      <div class="rhythm">
+        <div class="rh-h"><b>מהחודש השני אפשר גם קצב רגוע יותר</b><span>למשל חודש של וידאו בלבד, מפגש אחד בשבוע.</span></div>
+        <div class="rh-row num"><span class="k">פעמיים בשבוע · 8 מפגשים</span><span>3,600 ₪</span><span class="w">4,200 ₪ עם ליווי</span></div>
+        <div class="rh-row num"><span class="k">פעם בשבוע · 4 מפגשים</span><span>1,800 ₪</span><span class="w">2,400 ₪ עם ליווי</span></div>
+      </div>
+    </section>
+
+
+    <section class="sec" style="padding-top:0" aria-labelledby="tm-h">
+      <div class="sec-head">
+        <span class="eyebrow">כדי שהכול יהיה ברור</span>
+        <h2 id="tm-h">התנאים</h2>
+      </div>
+      <ul class="terms">
+        <li><b>תשלום</b><span>מראש, בתחילת כל חודש במסלול.</span></li>
+        <li><b>המשך</b><span>בסוף כל חודש מחליטים יחד אם ממשיכים, על מה ובאיזה קצב. אין התחייבות לטווח ארוך.</span></li>
+        <li><b>שינוי מועד</b><span>אפשר להזיז מפגש בהודעה של 24 שעות מראש. בביטול מאוחר יותר, המפגש נספר כחלק מהחבילה.</span></li>
+        <li><b>העבודה המעשית</b><span>את בונה, ואני מדריך אותך בכל שלב. אם תרצי שאקים או אפיק משהו עבורך, נתמחר את זה בנפרד.</span></li>
+        <li><b>כלים ופרסום</b><span>מנויים לכלים, קרדיטים ליצירה ותקציב פרסום משולמים על ידך.</span></li>
+        <li><b>הטבה ב־Kolbo</b><span>פלטפורמת היצירה שנעבוד איתה. נרשמים דרך <a href="https://app.kolbo.ai?via=orellevi" target="_blank" rel="noopener">הקישור שלי</a> עם הקוד <span class="code">ORELLEVI30</span>, ומקבלים 30% הנחה לשלושה חודשים.</span></li>
+        <li><b>מחירים ותוקף</b><span>המחירים סופיים. אני עוסק פטור, ולכן לא מתווסף מע״מ. ההצעה בתוקף 14 יום.</span></li>
+      </ul>
+    </section>
+
+    <section class="close" aria-labelledby="cl-h">
+      <img src="c/orel.jpg" alt="אוראל לוי">
+      <div>
+        <h2 id="cl-h">עם איזה עסק או אירוע<br><span class="grad">תרצי להתחיל?</span></h2>
+        <p>שלחי לי בוואטסאפ, ונבחר יחד מה הכי כדאי לבנות במפגש הראשון.</p>
+        <div class="ctas">
+          <a class="btn btn-p" href="https://wa.me/972544606224?text=%D7%94%D7%99%D7%99%20%D7%90%D7%95%D7%A8%D7%90%D7%9C%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%94%D7%A6%D7%A2%D7%94.%20%D7%91%D7%95%D7%90%20%D7%A0%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%94%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98%20%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%9F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 0 1-5.8-5.1 6.6 6.6 0 0 1-1.4-3.5c0-1.7.9-2.5 1.2-2.8.3-.3.7-.4.9-.4h.7c.2 0 .5 0 .8.6l1 2.4c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.5-.3.8-.2l2.2 1.1c.3.2.6.3.6.4.1.2.1.9-.2 1.5Z"/></svg>נדבר על הפרויקט הראשון</a>
+          <span class="tel">או בטלפון 054-4606224</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="c/logo.png" alt="Orel Levi · AI Content Creator">
+    <span>אוראל לוי | יצירת תוכן והפקות AI · <a href="https://orellevi.co.il" target="_blank" rel="noopener">orellevi.co.il</a></span>
+  </div>
+</footer>
+
+</html>
